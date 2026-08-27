@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Define a codificação de caracteres da página -->
+    <meta charset="UTF-8">
+
+    <!-- Permite que a página se adapte a diferentes tamanhos de tela -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título exibido na aba do navegador -->
+    <title>HTML Semântico</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!--
+        MAIN representa o conteúdo principal da página.
+        Deve existir, normalmente, apenas um <main> por página.
+    -->
+    <main>
+
+        <!--
+            SECTION agrupa um conjunto de conteúdos relacionados.
+            Neste exemplo, a seção contém os três cards.
+        -->
+        <section>
+
+            <!-- Título da seção -->
+            <h1>Aprendendo de HTML Semântico</h1>
+
+            <!--
+                ARTICLE representa um conteúdo independente e autocontido.
+                Cada card é um artigo porque possui seu próprio conteúdo.
+            -->
+            <article>
+                <!-- Título do primeiro card -->
+                <h2>Header</h2>
+
+                <!-- Descrição do primeiro card -->
+                <p class="style.css">
+                    O elemento header representa o cabeçalho de uma página
+                    ou de uma seção, podendo conter títulos, logotipos e navegação.
+                </p>
+            </article>
+
+            <article>
+                <!-- Título do segundo card -->
+                <h2>Main</h2>
+
+                <!-- Descrição do segundo card -->
+                <p>
+                    O elemento main identifica o conteúdo principal e único
+                    da página, facilitando a compreensão da estrutura do documento.
+                </p>
+            </article>
+
+            <article>
+                <!-- Título do terceiro card -->
+                <h2>Footer</h2>
+
+                <!-- Descrição do terceiro card -->
+                <p>
+                    O elemento footer representa o rodapé de uma página ou seção,
+                    podendo conter informações como autoria, contatos e links.
+                </p>
+            </article>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
