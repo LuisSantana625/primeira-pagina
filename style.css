@@ -1,302 +1,819 @@
+/* ==========================================================
+   PETCARE — GUIA DE CUIDADOS COM PETS
+   Folha de estilos externa
+   ========================================================== */
+
+
+/* ==========================================================
+   Configurações gerais
+   ========================================================== */
+
 /*
-    style.css
-    Estilos visuais para o projeto de HTML semântico.
-    Paleta baseada em azul, ciano e tons azulados para transmitir
-    confiança, tranquilidade, clareza e tecnologia.
+   Variáveis CSS centralizam as cores do projeto.
+   Isso facilita a manutenção e mantém a identidade visual
+   consistente em toda a página.
 */
-
-/* =========================================================
-   1. VARIÁVEIS DE CORES
-   ========================================================= */
-
 :root {
-    --azul-profundo: #071a33;
-    --azul-escuro: #0b2d4d;
-    --azul: #1261a0;
-    --azul-vivo: #1687d9;
-    --ciano: #35c6d9;
-    --azul-claro: #dff7fb;
-
-    --branco: #ffffff;
-    --texto-pri ncipal: #102a43;
-    --texto-secundario:#526779;
-
-    --borda: rgba(22, 135, 217, 0.20);
-    --sombra: rgba(7, 26, 51, 0.14);
+    --cor-principal: #176B87;
+    --cor-secundaria: #2A9D8F;
+    --cor-destaque: #F4A261;
+    --cor-fundo: #F4F8FA;
+    --cor-superficie: #FFFFFF;
+    --cor-texto: #18323D;
+    --cor-texto-secundario: #526873;
+    --cor-borda: #CFE0E6;
+    --cor-fundo-suave: #E8F4F6;
+    --cor-rodape: #123F4F;
 }
 
-/* =========================================================
-   2. CONFIGURAÇÕES GERAIS
-   ========================================================= */
 
+/*
+   box-sizing: border-box faz com que padding e border
+   sejam incluídos no cálculo da largura e altura.
+*/
 * {
     box-sizing: border-box;
 }
 
+
+/*
+   Permite uma rolagem suave quando o usuário clica
+   nos links internos do menu.
+*/
 html {
     scroll-behavior: smooth;
 }
 
+
+/*
+   Configurações básicas da página:
+   - remove margem padrão;
+   - define cor de fundo;
+   - define tipografia;
+   - melhora espaçamento entre linhas.
+*/
 body {
     margin: 0;
-    min-height: 100vh;
-
-    /*
-        Fundo em degradê azul suave.
-        Os tons mais claros ajudam a transmitir leveza e tranquilidade.
-    */
-    background:
-        radial-gradient(circle at 15% 20%, rgba(53, 198, 217, 0.20), transparent 30%),
-        radial-gradient(circle at 85% 80%, rgba(22, 135, 217, 0.16), transparent 30%),
-        linear-gradient(135deg, #eefbff 0%, #e4f3fa 45%, #f7fcff 100%);
-
-    color: var(--texto-principal);
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.6;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
 }
 
-/* =========================================================
-   3. CONTEÚDO PRINCIPAL
-   ========================================================= */
-
-main {
-    width: min(1100px, 92%);
-    margin: 0 auto;
-    padding: 80px 0;
-}
-
-/* =========================================================
-   4. SEÇÃO
-   ========================================================= */
-
-section {
-    position: relative;
-}
 
 /*
-    Pequeno detalhe decorativo acima da seção.
-    O ciano cria um destaque visual sem perder a harmonia da paleta.
+   As imagens ficam responsivas e nunca ultrapassam
+   a largura do elemento que as contém.
 */
-
-section::before {
-    content: "";
+img {
     display: block;
-    width: 70px;
-    height: 5px;
-    margin: 0 auto 22px;
-
-    background: linear-gradient(
-        90deg,
-        var(--azul-vivo),
-        var(--ciano)
-    );
-
-    border-radius: 999px;
+    max-width: 100%;
 }
 
-/* =========================================================
-   5. TÍTULO PRINCIPAL
-   ========================================================= */
 
-h1 {
-    margin: 0 auto 45px;
-    max-width: 800px;
+/*
+   Configuração padrão dos links.
+*/
+a {
+    color: var(--cor-principal);
+    text-decoration: none;
+}
 
-    color: var(--azul-profundo);
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    line-height: 1.1;
+
+/*
+   outline cria uma indicação visual quando o usuário
+   navega pelo site utilizando teclado.
+*/
+a:focus-visible {
+    outline: 3px solid var(--cor-destaque);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   Cabeçalho
+   ========================================================== */
+
+/*
+   O header funciona como a identidade visual principal
+   da página e recebe a cor principal do projeto.
+*/
+header {
+    padding: 48px 24px 32px;
+    background-color: var(--cor-principal);
+    color: #FFFFFF;
     text-align: center;
-    letter-spacing: -1.5px;
 }
 
-/* Destaque visual opcional para palavras importantes */
-h1::after {
-    content: "";
-    display: block;
-
-    width: 110px;
-    height: 3px;
-    margin: 18px auto 0;
-
-    background: var(--ciano);
-    border-radius: 20px;
-}
-
-/* =========================================================
-   6. GRID DOS CARDS
-   ========================================================= */
-
-section {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-}
 
 /*
-    O h1 ocupa toda a largura da grade.
+   O título principal possui tamanho maior para criar
+   uma hierarquia visual clara.
 */
-
-section h1 {
-    grid-column: 1 / -1;
+header h1 {
+    margin: 0 0 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
 }
 
-/* =========================================================
-   7. CARDS
-   ========================================================= */
 
-article {
-    position: relative;
-    overflow: hidden;
+/*
+   A descrição possui largura limitada para facilitar
+   a leitura.
+*/
+header > p {
+    max-width: 680px;
+    margin: 0 auto 28px;
+    color: #E8F4F6;
+    font-size: 1.1rem;
+}
 
-    padding: 32px;
 
-    background: rgba(255, 255, 255, 0.82);
-    border: 1px solid var(--borda);
-    border-radius: 22px;
+/*
+   A navegação utiliza Flexbox para organizar os links
+   e permitir que eles quebrem de linha quando necessário.
+*/
+header nav ul,
+footer nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
 
-    box-shadow: 0 18px 45px var(--sombra);
+
+/*
+   Cada link recebe padding para aumentar a área de clique.
+   border-radius: 999px cria o formato de pílula.
+*/
+header nav a {
+    display: block;
+    padding: 9px 15px;
+    color: #FFFFFF;
+    background-color: #0F536B;
+    border: 1px solid #438CA2;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
 
     /*
-        Transição suave para criar sensação de interação.
+       transition suaviza as alterações causadas pelo hover.
     */
     transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease,
-        border-color 0.3s ease;
-
-    /*
-        O efeito de vidro combina com os tons azulados.
-    */
-    backdrop-filter: blur(12px);
+        background-color 0.2s ease,
+        transform 0.2s ease;
 }
+
 
 /*
-    Barra colorida no topo de cada card.
+   Feedback visual quando o mouse passa sobre os links.
 */
-
-article::before {
-    content: "";
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 5px;
-
-    background: linear-gradient(
-        90deg,
-        var(--azul),
-        var(--ciano)
-    );
+header nav a:hover {
+    background-color: var(--cor-secundaria);
+    transform: translateY(-2px);
 }
 
-/* Efeito ao passar o mouse */
 
-article:hover {
-    transform: translateY(-10px);
+/* ==========================================================
+   Conteúdo principal
+   ========================================================== */
 
-    border-color: rgba(22, 135, 217, 0.45);
-
-    box-shadow:
-        0 24px 55px rgba(7, 26, 51, 0.18),
-        0 0 30px rgba(53, 198, 217, 0.10);
+/*
+   main representa o conteúdo principal da página.
+   A função min() limita sua largura sem impedir
+   que ele seja responsivo.
+*/
+main {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
 }
 
-/* =========================================================
-   8. TÍTULOS DOS CARDS
-   ========================================================= */
 
-article h2 {
-    margin: 0 0 15px;
+/*
+   Cada section recebe aparência de um bloco independente.
+   O border-radius arredonda os cantos e a sombra cria
+   profundidade visual.
+*/
+main > section {
+    margin: 0 0 32px;
+    padding: 48px;
 
-    color: var(--azul);
-    font-size: 1.45rem;
+    background-color: var(--cor-superficie);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 24px;
+
+    box-shadow: 0 10px 28px #18323D14;
+}
+
+
+/* ==========================================================
+   Tipografia
+   ========================================================== */
+
+/*
+   Títulos utilizam uma fonte serifada para criar
+   contraste em relação aos textos.
+*/
+h1,
+h2,
+h3 {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+
+/*
+   clamp() permite que o tamanho do título se adapte
+   automaticamente ao tamanho da tela.
+*/
+main h2 {
+    margin: 0 0 12px;
+    color: var(--cor-principal);
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
     line-height: 1.2;
 }
 
+
 /*
-    Pequeno indicador visual antes do título.
+   h3 representa subtítulos e recebe tamanho intermediário.
 */
-
-article h2::before {
-    content: "";
-    display: inline-block;
-
-    width: 9px;
-    height: 9px;
-
-    margin-right: 10px;
-
-    background: var(--ciano);
-    border-radius: 50%;
-
-    box-shadow: 0 0 12px rgba(53, 198, 217, 0.65);
+main h3 {
+    margin: 0 0 10px;
+    color: var(--cor-rodape);
+    font-size: 1.35rem;
+    line-height: 1.3;
 }
 
-/* =========================================================
-   9. TEXTOS
-   ========================================================= */
 
-article p {
+/*
+   A cor secundária dos textos cria contraste
+   sem competir com os títulos.
+*/
+main p {
+    color: var(--cor-texto-secundario);
+}
+
+
+/*
+   Espaçamento interno das listas.
+*/
+main ul {
+    padding-left: 24px;
+}
+
+main li {
+    margin-bottom: 8px;
+}
+
+
+/*
+   code destaca os exemplos de código HTML e CSS.
+*/
+code {
+    padding: 2px 6px;
+
+    color: var(--cor-rodape);
+    background-color: var(--cor-fundo-suave);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+
+    font-family: Consolas, "Courier New", monospace;
+}
+
+
+/* ==========================================================
+   Seção de apresentação
+   ========================================================== */
+
+/*
+   A imagem principal ocupa toda a largura disponível.
+*/
+#apresentacao figure {
+    margin: 28px 0 0;
+}
+
+
+/*
+   object-fit: cover mantém a imagem preenchendo o espaço
+   sem deformar suas proporções.
+*/
+#apresentacao figure img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+
+/*
+   A legenda utiliza tamanho menor e estilo diferenciado.
+*/
+figcaption {
+    margin-top: 10px;
+    color: var(--cor-texto-secundario);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+
+/* ==========================================================
+   Cards — Cuidados essenciais
+   ========================================================== */
+
+/*
+   CSS Grid cria múltiplas colunas.
+   minmax() impede que os cards fiquem menores que o
+   espaço necessário para seu conteúdo.
+*/
+#cuidados {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+/*
+   O título e a introdução ocupam todas as colunas.
+*/
+#cuidados > h2,
+#cuidados > p {
+    grid-column: 1 / -1;
+}
+
+
+/*
+   Cada article funciona como um card independente.
+*/
+#cuidados article {
+    overflow: hidden;
+
+    background-color: var(--cor-superficie);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 18px;
+
+    box-shadow: 0 8px 22px #18323D12;
+
+    /*
+       Cria uma transição suave para o efeito de hover.
+    */
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/*
+   O card sobe levemente quando recebe hover,
+   proporcionando feedback visual.
+*/
+#cuidados article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px #18323D1C;
+}
+
+
+/*
+   As imagens possuem altura padronizada.
+*/
+#cuidados article img {
+    width: 100%;
+    height: 210px;
+
+    /*
+       cover preenche o espaço mantendo a proporção.
+    */
+    object-fit: cover;
+}
+
+
+/*
+   Espaçamento lateral dos textos dos cards.
+*/
+#cuidados article h3,
+#cuidados article p {
+    margin-right: 22px;
+    margin-left: 22px;
+}
+
+
+#cuidados article h3 {
+    margin-top: 20px;
+}
+
+
+#cuidados article p {
+    margin-bottom: 22px;
+}
+
+
+/* ==========================================================
+   Conteúdo educativo
+   ========================================================== */
+
+/*
+   Os articles educativos são apresentados como blocos
+   independentes para facilitar a leitura.
+*/
+#html-semantico article,
+#css article,
+#responsivo article {
+    margin-top: 20px;
+    padding: 22px;
+
+    background-color: var(--cor-fundo-suave);
+
+    border-left: 5px solid var(--cor-secundaria);
+    border-radius: 12px;
+}
+
+
+/* ==========================================================
+   Galeria
+   ========================================================== */
+
+/*
+   CSS Grid cria uma galeria de três colunas no desktop.
+*/
+#galeria {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+
+/*
+   O título e o texto introdutório ocupam toda a largura.
+*/
+#galeria > h2,
+#galeria > p {
+    grid-column: 1 / -1;
+}
+
+
+/*
+   figure agrupa imagem e legenda como uma unidade.
+*/
+#galeria figure {
+    min-width: 0;
     margin: 0;
+    overflow: hidden;
 
-    color: var(--texto-secundario);
-    font-size: 1rem;
+    background-color: var(--cor-superficie);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 16px;
 }
 
-/* =========================================================
-   10. RESPONSIVIDADE
-   ========================================================= */
 
 /*
-    Em telas menores, os cards passam para duas colunas.
+   aspect-ratio mantém todas as imagens com proporções
+   consistentes.
 */
+#galeria figure img {
+    width: 100%;
 
-@media (max-width: 800px) {
-    section {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    aspect-ratio: 4 / 3;
+
+    /*
+       cover evita imagens distorcidas.
+    */
+    object-fit: cover;
+
+    border-radius: 15px 15px 0 0;
 }
 
-/*
-    Em celulares, cada card ocupa uma linha.
-*/
 
-@media (max-width: 560px) {
+/*
+   Espaçamento interno da legenda.
+*/
+#galeria figcaption {
+    padding: 12px 14px 15px;
+    background-color: var(--cor-superficie);
+}
+
+
+/* ==========================================================
+   Dicas rápidas
+   ========================================================== */
+
+/*
+   No desktop, as quatro dicas ficam lado a lado.
+*/
+#dicas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+
+#dicas > h2 {
+    grid-column: 1 / -1;
+}
+
+
+/*
+   Cada dica possui aparência semelhante a um pequeno card.
+*/
+#dicas > article {
+    padding: 20px;
+
+    background-color: var(--cor-fundo-suave);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+}
+
+
+#dicas > article h3 {
+    font-size: 1.1rem;
+}
+
+
+#dicas > article p {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================================
+   Rodapé
+   ========================================================== */
+
+/*
+   O footer encerra visualmente a página.
+*/
+footer {
+    margin-top: 48px;
+    padding: 42px 24px;
+
+    background-color: var(--cor-rodape);
+    color: #FFFFFF;
+
+    text-align: center;
+}
+
+
+footer p {
+    max-width: 800px;
+    margin: 0 auto 16px;
+    color: #DCECEF;
+}
+
+
+/*
+   Espaçamento da navegação do rodapé.
+*/
+footer nav {
+    margin: 24px 0;
+}
+
+
+footer nav a {
+    color: #FFFFFF;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+footer small {
+    color: #BCD2D9;
+}
+
+
+/* ==========================================================
+   Responsividade — Tablet
+   ========================================================== */
+
+/*
+   BREAKPOINT DE TABLET
+   ----------------------------------------------------------
+   Aqui o layout começa a ficar apertado para três colunas.
+   Por isso:
+   - reduzimos o espaço interno;
+   - mantemos dois cards por linha;
+   - reduzimos a galeria para duas colunas;
+   - reduzimos as dicas para duas colunas.
+*/
+@media (max-width: 900px) {
+
+    /*
+       O container fica mais estreito no tablet.
+    */
     main {
-        padding: 50px 0;
+        width: min(100% - 32px, 760px);
     }
 
-    section {
-        grid-template-columns: 1fr;
-        gap: 20px;
+
+    /*
+       Menos padding aproveita melhor a tela.
+    */
+    main > section {
+        padding: 34px;
+        border-radius: 20px;
     }
 
-    h1 {
-        margin-bottom: 30px;
+
+    /*
+       Cards: duas colunas no tablet.
+    */
+    #cuidados {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
     }
 
-    article {
-        padding: 26px;
+
+    /*
+       Galeria: três colunas passam para duas.
+    */
+    #galeria {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+
+    /*
+       Dicas: quatro colunas passam para duas.
+    */
+    #dicas {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+
+    /*
+       Reduzimos um pouco o espaço superior do cabeçalho.
+    */
+    header {
+        padding-top: 38px;
     }
 }
 
-/*
-    Respeita usuários que preferem menos movimento.
-    Isso também melhora a acessibilidade.
-*/
 
+/* ==========================================================
+   Responsividade — Celular
+   ========================================================== */
+
+/*
+   BREAKPOINT DE CELULAR
+   ----------------------------------------------------------
+   A partir daqui, múltiplas colunas começam a prejudicar
+   a leitura e a área de toque.
+   
+   Portanto:
+   - navegação fica vertical;
+   - cards ficam em uma coluna;
+   - galeria fica em uma coluna;
+   - dicas ficam em uma coluna;
+   - fontes e espaçamentos são reduzidos.
+*/
+@media (max-width: 600px) {
+
+    /*
+       Texto um pouco menor para aproveitar melhor
+       a largura reduzida.
+    */
+    body {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+
+    /*
+       Cabeçalho ganha menos espaço lateral.
+    */
+    header {
+        padding: 34px 16px 26px;
+    }
+
+
+    /*
+       O título continua chamativo, mas fica menor.
+    */
+    header h1 {
+        font-size: 2.8rem;
+    }
+
+
+    header > p {
+        font-size: 1rem;
+    }
+
+
+    /*
+       A navegação passa a ser vertical.
+       Isso melhora a área de toque em smartphones.
+    */
+    header nav ul {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+
+    header nav a {
+        text-align: center;
+    }
+
+
+    /*
+       Container utiliza quase toda a largura do celular.
+    */
+    main {
+        width: min(100% - 20px, 520px);
+    }
+
+
+    /*
+       Reduzimos padding das sections.
+    */
+    main > section {
+        margin-bottom: 20px;
+        padding: 26px 20px;
+        border-radius: 16px;
+    }
+
+
+    /*
+       Títulos ficam menores em telas estreitas.
+    */
+    main h2 {
+        font-size: 1.9rem;
+    }
+
+
+    /*
+       Cards passam para uma única coluna.
+    */
+    #cuidados {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+
+    /*
+       Galeria passa para uma única coluna.
+    */
+    #galeria {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+
+    /*
+       Dicas também ocupam uma coluna.
+    */
+    #dicas {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+
+    /*
+       Reduzimos a altura das imagens dos cards.
+    */
+    #cuidados article img {
+        height: 190px;
+    }
+
+
+    /*
+       Blocos educativos recebem menos espaço interno.
+    */
+    #html-semantico article,
+    #css article,
+    #responsivo article {
+        padding: 18px;
+    }
+}
+
+
+/* ==========================================================
+   Acessibilidade
+   ========================================================== */
+
+/*
+   Usuários que configuram o sistema para reduzir movimentos
+   não recebem animações perceptíveis.
+*/
 @media (prefers-reduced-motion: reduce) {
+
     html {
         scroll-behavior: auto;
     }
 
-    article {
-        transition: none;
-    }
 
-    article:hover {
-        transform: none;
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
     }
 }
